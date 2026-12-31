@@ -1,0 +1,27 @@
+/* The browser's own buttons, like those of the menu (ui/src/app.css): black
+   (white in `glass`), a thin outline, square corners, filled when chosen. The colours and the font
+   come first, from `look` in main.rs. */
+window, popover > contents { background: @ground; color: @ink; }
+.bar { padding: 10px 12px; border-bottom: 1px solid @line; background: @ground; }
+
+button, entry {
+  min-height: 34px;
+  border: 1px solid @line;
+  border-radius: 0;
+  outline: none;
+  background: @plate;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color 120ms, color 120ms;
+}
+button { padding: 0 16px; color: @accent; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+button:hover, button:focus-visible, button:active { border-color: @accent; background: @accent; color: @on_accent; }
+button:focus-visible, entry:focus-within { box-shadow: 0 0 14px 1px alpha(@accent, 0.5); }
+
+entry { padding: 0 12px; color: @ink; caret-color: @accent; font-weight: 500; }
+entry > text > placeholder { color: @faint; text-transform: uppercase; letter-spacing: 0.06em; }
+entry selection { background: @accent; color: @on_accent; }
+
+popover > contents { border: 1px solid @line; border-radius: 0; box-shadow: none; }
+popover modelbutton { border-radius: 0; }
+popover modelbutton:hover { background: @accent; color: @on_accent; }

@@ -1,0 +1,25 @@
+/* red: the original in maroon. Red is the colour of everything, so trouble is
+   amber. Type, boxes and waves are the original's. */
+.t-red {
+  --eu-bg: #060204; --eu-surface: #0d0407; --eu-surface-2: #1c070d;
+  --eu-accent: #7d1128; --eu-accent-ink: #fbeae8;
+  --eu-border: rgb(125 17 40 / 0.8); --eu-border-soft: rgb(125 17 40 / 0.42);
+  --eu-ink: #f6e6e4; --eu-muted: rgb(246 230 228 / 0.62);
+  --eu-alert: #f0a830; --eu-alert-lift: #060204;
+  --eu-blue: #c9a3a6;
+  --m-haze: #4d0a18; /* amber smoke would turn olive */
+  /* Maroon is for what is filled or drawn. As text on black it is too dark. */
+  --t-large: #b02a44; --t-small: #d0596d;
+}
+.t-red :is(.m-top, .m-lock) h1, .t-red .m-clock b, .t-red .m-page td .m-gen, .t-red .m-page td.m-gen, .t-red .m-title i { color: var(--t-large); }
+.t-red .m-clock b small { color: var(--eu-muted); }
+.t-red :is(.eu-dash-card-title, .eu-table th, .eu-field-label, .eu-dialog-title, .m-wait, .m-pane:not(.m-plate)) { color: var(--t-small); }
+.t-red .eu-badge:not([data-variant]), .t-red .eu-badge[data-variant="amber"] { color: var(--t-small); }
+.t-red .m-page .m-plate:where(:not([data-on])) { color: var(--t-small); }
+.t-red .m-state.m-state:not([data-variant]) .eu-alert-desc, .t-red .m-state.m-state[data-variant="amber"] .eu-alert-desc { color: var(--t-small); }
+.t-red .eu-badge[data-variant="blue"] { color: var(--eu-blue); background: rgb(201 163 166 / 0.12); }
+.t-red .eu-wf {
+  --wf-main-1: rgb(82 10 34 / 0.95); --wf-main-2: rgb(132 18 44 / 0.95); --wf-main-3: rgb(176 42 68 / 0.92);
+  --wf-back: rgb(74 8 24 / 0.5); --wf-offset: rgb(160 36 58 / 0.65); --wf-offset-alert: rgb(240 168 48 / 0.92);
+}
+.t-red.eu-shell .m-btn.m-btn.m-btn:not(:hover, :focus-visible) { color: var(--t-small); }

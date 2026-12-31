@@ -1,0 +1,297 @@
+/* EVA-UI · THEMES
+   evangelion.css is the ORIGINAL theme. This file only overrides it.
+   Everything here is scoped to .eu-shell[data-fui], which the shell sets only
+   for the two modern themes:
+
+   - data-theme="modern": the shadcn preset beXRUM4I (style Sera, zinc,
+     radius none), dark, for surfaces. Type is the original's. Data keeps its colour:
+     amber live values, red alarm, a blue second series.
+   - data-theme="mono": the same in pure greys, no hue, no glow.
+
+   A theme only restyles. Every component keeps its markup, geometry and
+   drawing; the two canvases take their colours from components/evangelion/theme.tsx.
+
+   Sections: 1 palette · 2 type · 3 cards · 4 controls ·
+   5 instruments (A.T. field, countdown, meters, triad) ·
+   6 fit and finish · 7 breath (spacing) · 8 connector board. */
+
+/* ============================================================================
+   1 · PALETTE
+   ============================================================================ */
+/* Modern takes its surfaces, neutrals and radius from the shadcn
+   preset beXRUM4I (style Sera, base Zinc, radius none), dark. The
+   preset is all zinc, so the data colours are EVA-UI's own, laid on top:
+   amber for live values, vermilion for alarm, blue for the second series. */
+.eu-shell[data-fui] {
+  --fx-ink: #09090b;        /* background  oklch(0.141 0.005 285.823) */
+  --fx-white: #fafafa;      /* foreground  oklch(0.985 0 0) */
+  --fx-grey: #9f9fa9;       /* muted-foreground oklch(0.705 0.015 286.067) */
+  --fx-grey-mid: #71717b;   /* ring oklch(0.552 0.016 285.938) */
+  --fx-grey-dim: #27272a;
+  --fx-off: #1f1f23;
+  --fx-plate: #09090b;
+  /* data */
+  --fx-yellow: #d5b465;
+  --fx-yellow-mid: #8a733f;
+  --fx-yellow-dim: #372d17;
+  --fx-red: #e0361c;
+  --fx-red-fill: #7e1f10;
+  --fx-frame: #e8441f;
+  --fx-frame-mid: #8c2810;
+  --fx-frame-dim: #331007;
+  --fx-blue: #5a69c4;
+  --fx-blue-lit: #8f9bdc;
+
+  --eu-bg: var(--fx-ink);
+  --eu-surface: #0f0f12;
+  --eu-surface-2: #18181b;
+  --eu-accent: var(--fx-yellow);
+  --eu-accent-ink: var(--fx-ink);
+  /* surfaces: card and popover oklch(0.21 0.006 285.885), muted/secondary/
+     accent oklch(0.274 0.006 286.033), border white 10%, input white 15%.
+     Sera cards carry no border, no radius and no shadow. */
+  --fx-card: #18181b;
+  --fx-card-2: #27272a;
+  --fx-card-border: transparent;
+  --fx-card-blur: none;
+  --fx-line: rgba(255, 255, 255, 0.1);
+  --fx-line-2: rgba(255, 255, 255, 0.15);
+  --fx-overlay: #18181b;
+  --fx-radius: 0px;
+  --fx-radius-card: 0px;
+  --fx-shadow: none;
+
+  --eu-border: var(--fx-line-2);
+  --eu-border-soft: var(--fx-line);
+  --eu-ink: var(--fx-white);
+  --eu-muted: #9f9fa9;
+  --eu-mint: var(--fx-grey);
+  --eu-alert: var(--fx-red);
+  --eu-alert-lift: var(--fx-ink);
+  --eu-blue: var(--fx-blue);
+  --eu-glow: none;
+  --eu-alert-glow: none;
+}
+
+.eu-shell[data-theme="mono"] {
+  --fx-ink: #0a0a0a;
+  --fx-frame: #6a6a6a;
+  --fx-frame-mid: #444444;
+  --fx-frame-dim: #232323;
+  --fx-yellow: #e9e9e9;
+  --fx-yellow-mid: #8a8a8a;
+  --fx-yellow-dim: #333333;
+  --fx-grey: #9c9c9c;
+  --fx-grey-mid: #5f5f5f;
+  --fx-grey-dim: #262626;
+  --fx-white: #ffffff;
+  --fx-red: #ffffff;
+  --fx-red-fill: #8c8c8c;
+  --fx-blue: #7a7a7a;
+  --fx-blue-lit: #b4b4b4;
+  --fx-off: #1a1a1a;
+  --fx-plate: #0a0a0a;
+  --fx-card: #171717;
+  --fx-card-2: #212121;
+  --fx-line: rgba(255, 255, 255, 0.1);
+  --fx-line-2: rgba(255, 255, 255, 0.16);
+  --fx-overlay: #171717;
+  --eu-surface: #0e0e0e;
+  --eu-surface-2: #171717;
+  --eu-muted: #a1a1a1;
+}
+
+body:has(.eu-shell[data-fui]) {
+  background-color: #09090b;
+}
+body:has(.eu-shell[data-theme="mono"]) {
+  background-color: #0a0a0a;
+}
+body:has(.eu-shell[data-fui]) ::selection {
+  background-color: var(--fx-yellow, #d5b465);
+  color: #09090b;
+}
+
+/* ============================================================================
+   2 · TYPE
+   The original's: faces, sizes and weights all come from evangelion.css.
+   ============================================================================ */
+
+/* ============================================================================
+   3 · CARDS
+   Sera cards: a solid surface one step up from the page, square, with no
+   border and no shadow. Instruments inside a card sit straight on it.
+   ============================================================================ */
+.eu-shell[data-fui] {
+  background: var(--fx-plate);
+}
+/* on a phone the sidebar is a drawer over the page: it needs a surface */
+.eu-shell[data-fui] :is(.eu-dash-card) {
+  border: 1px solid var(--fx-card-border);
+  border-radius: var(--fx-radius-card);
+  background: var(--fx-card);
+  box-shadow: var(--fx-shadow);
+  -webkit-backdrop-filter: var(--fx-card-blur);
+  backdrop-filter: var(--fx-card-blur);
+}
+/* head strips: no slab and no rule, just a tracked title */
+.eu-shell[data-fui] :is(.eu-dash-card-head) {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.eu-shell[data-fui] :is(.eu-dash-card-head) {
+  color: var(--fx-white);
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-dash-card-title) {
+  color: var(--fx-white);
+}
+
+/* ============================================================================
+   4 · CONTROLS
+   Nothing is a solid slab. The live state is yellow type over a hairline;
+   danger is a red outline on dark red glass.
+   ============================================================================ */
+.eu-shell[data-fui] :is(.eu-alert, .eu-badge, .eu-btn, .eu-input, .eu-textarea, .eu-dialog) {
+  border-width: 1px;
+  border-color: var(--fx-line-2);
+  border-radius: var(--fx-radius);
+  box-shadow: none;
+}
+.eu-shell[data-fui] :is(.eu-dialog) {
+  border-color: var(--fx-line);
+  border-radius: max(0px, calc(var(--fx-radius-card) - 4px));
+  background: var(--fx-overlay);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
+}
+.eu-shell[data-fui] .eu-dialog[data-variant="emergency"],
+.eu-shell[data-fui] .eu-alert[data-variant="emergency"] {
+  border-color: color-mix(in srgb, var(--fx-red) 32%, transparent);
+  background: color-mix(in srgb, var(--fx-red-fill) 16%, var(--fx-overlay));
+}
+.eu-shell[data-fui] .eu-alert {
+  border-color: transparent;
+  background: var(--fx-card);
+}
+
+/* buttons: Sera's 40px uppercase blocks. Default is secondary, primary is
+   the light block, nominal is the outline, emergency is destructive. */
+.eu-shell[data-fui] .eu-btn {
+  min-height: 40px;
+  padding: 0 24px;
+  border-color: transparent;
+  background: var(--fx-card-2);
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-btn[data-variant="primary"] {
+  border-color: transparent;
+  background: var(--fx-yellow);
+  color: var(--fx-card);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-btn[data-variant="nominal"] {
+  border-color: var(--fx-line-2);
+  background: transparent;
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-btn[data-variant="emergency"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--fx-red) 20%, transparent);
+  color: var(--fx-red);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-btn[data-variant="monolith"] {
+  border-color: var(--fx-line-2);
+  background: transparent;
+  color: var(--fx-white);
+}
+
+/* badges: Sera's are bare uppercase text, coloured by state */
+.eu-shell[data-fui] .eu-badge {
+  border-color: transparent;
+  background: transparent;
+  color: var(--fx-yellow);
+  padding: 0;
+}
+.eu-shell[data-fui] .eu-badge[data-variant="blue"] {
+  color: var(--fx-blue-lit);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="mint"] {
+  color: var(--eu-muted);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="emergency"],
+.eu-shell[data-fui] .eu-badge[data-variant="red-plate"] {
+  color: var(--fx-red);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="monolith"] {
+  color: var(--fx-white);
+}
+
+/* inputs */
+.eu-shell[data-fui] :is(.eu-input, .eu-textarea) {
+  background: transparent;
+}
+/* Sera fields are a single underline */
+.eu-shell[data-fui] :is(.eu-input, .eu-textarea) {
+  border-color: transparent;
+  border-bottom-color: var(--fx-line-2);
+}
+
+/* hazard bands keep their diagonal stripes, drawn as a thin hatch */
+.eu-shell[data-fui] :is(.eu-alert-hazard) {
+  background: repeating-linear-gradient(-45deg, var(--fx-red) 0 1px, transparent 1px 7px);
+  opacity: 0.85;
+}
+
+/* table */
+.eu-shell[data-fui] .eu-table th {
+  background: transparent;
+  border-bottom: 1px solid var(--fx-line);
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-table td {
+  border-bottom-color: var(--fx-line);
+}
+
+/* ============================================================================
+   5 · INSTRUMENTS
+   ============================================================================ */
+
+/* ============================================================================
+   6 · FIT AND FINISH
+   ============================================================================ */
+
+/* mono carries no hue at all: the second series and the alarm are told apart by weight */
+.eu-shell[data-theme="mono"] {
+  --eu-blue: #b4b4b4;
+  --eu-glow: none;
+  --eu-alert-glow: none;
+}
+.eu-shell[data-fui] :is(button, a, input, textarea):focus-visible {
+  outline: 1px solid var(--fx-yellow);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   7 · BREATH
+   The original packs its panels edge to edge. These themes open the gaps and
+   the padding so each card stands alone on the black.
+   ============================================================================ */
+.eu-shell[data-fui] :is(.eu-dash-card-head) {
+  padding: 32px 32px 6px;
+}
+.eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):first-child {
+  padding-left: 32px;
+}
+.eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):last-child {
+  padding-right: 32px;
+}
+/* moved into an open fullscreen overlay (data-bloom-cover), above its contents */
+
+/* phones: the generous desktop padding would leave a 250 px column, so it
+   tightens to the same 16-18 px gutter everywhere. It sits last so it
+   beats the desktop spacing rules above at equal specificity. */
+@media (max-width: 600px) {
+  .eu-shell[data-fui] :is(.eu-dash-card-head) { padding: 20px 18px 4px; }
+  .eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):first-child { padding-left: 18px; }
+  .eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):last-child { padding-right: 18px; }
+}

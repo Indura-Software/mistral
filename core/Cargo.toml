@@ -1,0 +1,31 @@
+[package]
+name = "mistral-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "mistral"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+argon2 = { version = "0.5", features = ["std"] }
+aws-lc-rs = { version = "1.20", default-features = false, features = ["aws-lc-sys", "alloc"] }
+base64 = "0.22"
+ed25519-dalek = { version = "2", features = ["zeroize"] }
+getrandom = "0.3"
+libc = "0.2"
+rustix = { version = "1", features = ["event", "fs", "mount", "net", "termios"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[profile.release]
+lto = true
+panic = "abort"
+overflow-checks = true
+strip = true

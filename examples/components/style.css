@@ -1,0 +1,9 @@
+/* Override any theme colour here; the names are in ui/src/evangelion/styles. */
+.eva-root .eu-shell { --eu-accent: #7dd3c0; --eu-border: rgba(125, 211, 192, 0.5); --eu-border-soft: rgba(125, 211, 192, 0.24); }
+
+.m-page .my-name { font: 400 40px/1 var(--eva-mono), monospace; }
+.my-panel {
+  display: grid; place-items: end; padding: 80px 40px 130px;
+  font: 400 180px/1 var(--eva-mono), monospace; color: var(--eu-accent);
+}
+.my-panel[data-state="error"] { color: var(--eu-alert); }

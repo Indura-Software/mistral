@@ -1,0 +1,177 @@
+html, body { margin: 0; }
+.eva-root { min-height: 0 !important; }
+* { box-sizing: border-box; }
+
+/* All capitals, except where the exact letters matter: what is typed. */
+.eu-shell, .eu-shell :not(input, textarea) { text-transform: uppercase !important; }
+
+/* Text is a label: it cannot be selected, except where it is typed. */
+.eva-root { -webkit-user-select: none; user-select: none; cursor: default; }
+.eva-root :is(input, textarea) { -webkit-user-select: text; user-select: text; cursor: text; }
+
+.eva-root .eu-shell { height: calc(100dvh / var(--m-zoom, 1)); min-height: 0; overflow: hidden; }
+/* On a very wide display the page stays in the middle, so no row is too long to follow. */
+.eva-root { --m-side: max(40px, (100vw - 2200px) / 2); }
+.m-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px var(--m-side) 20px; }
+.m-center { flex: 1; display: grid; place-items: center; padding: 40px; }
+
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.m-top h1 { margin: 0; font: 400 64px/0.9 var(--eva-display), sans-serif; letter-spacing: 0.02em; color: var(--eu-accent); }
+.m-plates { display: flex; gap: 10px; }
+
+.m-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 20px 48px; }
+.m-work, .m-systems { scrollbar-width: thin; scrollbar-color: var(--eu-border) transparent; }
+.m-work { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin: -16px; padding: 20px; }
+
+/* Behind everything. Not smoothed: without a graphics card, enlarging it to a 4K display would take most of a
+   tenth of a second for each frame. */
+.m-swell { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.m-back { position: absolute; inset: 0; display: flex; opacity: 0.5; pointer-events: none; }
+.m-back > * { flex: 1; min-width: 0; }
+.m-unseen { visibility: hidden; }
+.m-page { position: relative; }
+
+.m-systems { grid-column: 2; grid-row: 1 / span 2; min-height: 0; overflow-y: auto; padding: 4px; }
+
+/* From the site's dashboard, which the registry leaves out. */
+.eu-dash-card { display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--eu-border); background: var(--eu-surface); }
+.eu-dash-card-head { padding: 9px 14px; border-bottom: 1.5px solid var(--eu-border); background: var(--eu-surface-2); }
+.eu-dash-card-title { font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: 0.1em; color: var(--eu-accent); }
+
+/* The same table, sized to read from a chair. */
+.m-page .eu-dash-card-title { font-size: 17px; }
+.m-page .eu-dash-card-title i { font: 800 16px/1 var(--eva-mincho), serif; }
+.m-page .eu-table { font-size: 16px; }
+.m-page .eu-table th { font-size: 14px; }
+.m-page .eu-table td { padding-block: 13px; overflow-wrap: anywhere; }
+.m-page .eu-table :is(.eu-td-mono, .m-gen), .m-systems td:nth-child(2) { white-space: nowrap; }
+.m-page .eu-table td:last-child { width: 1%; white-space: nowrap; }
+.m-page .eu-table small { display: block; font-size: 13px; color: var(--eu-muted); }
+.m-page .eu-badge { font-size: 14px; }
+/* All as wide as the longest one, so that they line up. */
+.m-page .eu-table .eu-badge { justify-content: center; min-width: 7.6em; }
+.eu-shell[data-fui] .m-page .eu-table .eu-badge { min-width: 9.2em; }
+.eu-table tr[data-row] { cursor: pointer; }
+/* The bar on the left is painted on the first cell, because WebKit draws no shadow on a row. */
+.eu-table tr[aria-current="true"] { background: var(--eu-surface-2); }
+.eu-table tr[aria-current="true"] > td:first-child { background: linear-gradient(var(--eu-accent), var(--eu-accent)) left / 4px 100% no-repeat; }
+/* Chosen: filled, like the buttons. */
+.eu-table tr:focus-visible { background: var(--eu-accent); color: var(--eu-accent-ink); }
+.eu-table tr:focus-visible > td { color: inherit; }
+.m-page .eu-table tr:focus-visible :is(.m-gen, small) { color: inherit; }
+.m-page .eu-table tr:focus-visible .eu-badge { background: #000; }
+.eu-shell[data-fui] .m-page .eu-table tr:focus-visible .eu-badge { background: none; color: inherit; }
+.m-page .m-gen { font: 400 32px/1 var(--eva-display), sans-serif; color: var(--eu-accent); }
+.m-page .eu-textarea { padding: 10px 12px; font-size: 15px; resize: none; }
+
+.eu-shell .eu-dialog.eu-dialog { border: 1px solid var(--eu-border); background: #000; box-shadow: 0 16px 50px rgb(0 0 0 / 0.7); }
+.eu-shell .eu-dialog.eu-dialog > .eu-dialog-inner { border: 0; background: none; }
+.eu-dialog .eu-input { padding: 10px 12px; font-size: 18px; }
+.m-ask-error { min-height: 1.4em; margin: 8px 0 12px; font: 500 16px/1.4 var(--eva-telop), sans-serif; color: var(--eu-alert); }
+
+.m-clock { grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 18px; color: var(--eu-ink); }
+.m-clock b { font: 400 104px/0.8 var(--eva-display), sans-serif; color: var(--eu-accent); white-space: nowrap; }
+.m-clock i { display: inline-block; width: 1ch; font-style: normal; text-align: center; }
+.m-clock b small { margin-left: 8px; font-size: 44px; color: var(--eu-muted); }
+.m-clock span { font: 700 20px/1.2 var(--eva-telop), sans-serif; }
+.m-clock span small { display: block; font: 400 14px/1.3 var(--eva-mono), monospace; color: var(--eu-muted); }
+
+.m-title { margin: 0; font: 700 30px/1.1 var(--eva-telop), sans-serif; color: var(--eu-ink); }
+.m-title i { margin-left: 8px; font: 800 22px/1 var(--eva-mincho), serif; color: var(--eu-accent); }
+.m-text, .m-note, .m-dim { margin: 0; max-width: 62ch; font: 500 17px/1.45 var(--eva-telop), sans-serif; color: var(--eu-ink); }
+.m-note { padding-left: 12px; border-left: 3px solid var(--eu-accent); }
+.m-dim { color: var(--eu-muted); }
+.m-wait { font: 500 20px/1 var(--eva-telop), sans-serif; color: var(--eu-accent); }
+.m-page .eu-alert-desc { font: 500 17px/1.4 var(--eva-telop), sans-serif; color: var(--eu-ink); }
+
+/* One line, in the colour of the status. Only trouble has stripes. */
+.eu-shell .m-state.m-state { --m-tone: var(--eu-accent); grid-template-columns: 22px 1fr; border-color: var(--m-tone); }
+.eu-shell .m-state.m-state[data-variant="mint"] { --m-tone: var(--eu-mint); }
+.eu-shell .m-state.m-state[data-variant="blue"] { --m-tone: var(--eu-blue); }
+/* This theme has no green of its own. */
+.eu-shell[data-theme="modern"] .m-state.m-state[data-variant="mint"] { --m-tone: #7fbf8e; }
+.eu-shell .m-state.m-state[data-variant="monolith"] { --m-tone: var(--eu-muted); }
+.eu-shell .m-state.m-state[data-variant="emergency"] { --m-tone: var(--eu-alert); }
+.eu-shell .m-state:not([data-variant="emergency"]) .eu-alert-hazard { background: var(--m-tone); }
+.eu-shell .m-state:not([data-variant="emergency"]) .eu-alert-desc { color: var(--m-tone); }
+.m-state b { margin-right: 14px; color: var(--eu-ink); }
+
+.m-form { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 620px; }
+.m-page .eu-field-label { font-size: 15px; }
+.m-page .eu-btn { font-size: 16px; }
+.eu-shell .m-btn.m-btn.m-btn {
+  min-height: 44px; padding: 0 22px; border: 1px solid var(--eu-border); border-radius: 0;
+  background: #000; color: var(--eu-accent); transition: background-color 120ms, color 120ms;
+}
+.eu-shell .m-btn.m-btn.m-btn:not(:disabled):is(:hover, :focus-visible) { background: var(--eu-accent); color: var(--eu-accent-ink); }
+.m-left { min-width: 2.2ch; margin-left: 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.m-actions { display: flex; gap: 12px; }
+
+/* What the keyboard or the mouse is on glows, in the theme's own colour. */
+.eu-shell.eu-shell.eu-shell :focus-visible { outline: none; }
+.eu-shell :is(:is(button, input, textarea):focus-visible, .m-btn:enabled:hover) { box-shadow: 0 0 16px 1px color-mix(in srgb, var(--eu-accent) 50%, transparent) !important; }
+
+.eu-table tr[aria-disabled="true"] { opacity: 0.5; }
+.m-work > .eu-btn { align-self: flex-start; }
+
+.m-boot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.m-boot h2 { margin: 8px 0 0; font: 700 34px/1 var(--eva-telop), sans-serif; }
+
+.m-keys { display: flex; flex-wrap: wrap; gap: 22px; font: 500 16px/1 var(--eva-telop), sans-serif; color: var(--eu-muted); }
+.m-key { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+.m-page .m-plate { --m-tone: var(--eu-accent); padding: 8px 12px; font: 700 16px/1 var(--eva-telop), sans-serif; letter-spacing: 0.08em; color: var(--m-tone); border-color: color-mix(in srgb, var(--m-tone) 55%, transparent); }
+.m-page .m-plate[data-on="true"] { --m-tone: var(--eu-mint); }
+.m-page .m-plate[data-on="false"] { --m-tone: var(--eu-muted); }
+.m-page .m-plate:enabled { cursor: pointer; }
+.m-page .m-plate:enabled:is(:hover, :focus-visible) { background: var(--m-tone); color: var(--eu-accent-ink); box-shadow: 0 0 16px 1px color-mix(in srgb, var(--m-tone) 50%, transparent) !important; }
+.m-key:enabled { cursor: pointer; }
+.m-pane { background: #000; display: inline-block; padding: 3px 8px; border: 1px solid var(--eu-border); color: var(--eu-accent); font: inherit; }
+.m-key:enabled:hover { color: var(--eu-ink); }
+.m-key:enabled:hover .m-pane { background: var(--eu-accent); color: var(--eu-accent-ink); border-color: var(--eu-accent); box-shadow: 0 0 16px 1px color-mix(in srgb, var(--eu-accent) 50%, transparent); }
+.m-corner { margin-left: auto; display: flex; align-items: baseline; gap: 22px; white-space: nowrap; }
+
+.m-plain :is(.m-title i, .m-jp, .m-secure i, .eu-dialog-jp) { display: none; }
+
+.m-calm *, .m-calm *::before, .m-calm *::after { animation: none !important; transition: none !important; }
+
+:where(.eu-shell) { --m-haze: var(--eu-alert); }
+.m-lock { position: fixed; inset: 0; overflow: hidden; display: flex; cursor: none; }
+.m-lock > canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.m-lock > input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
+.m-lock h1 { margin: 0; font: 400 64px/0.9 var(--eva-display), sans-serif; letter-spacing: 0.02em; color: var(--eu-accent); }
+.m-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+.m-page .m-secure { font: 400 30px/1 var(--eva-display), sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: var(--eu-alert); }
+.m-secure i { margin-right: 4px; font: 800 20px/1 var(--eva-mincho), serif; vertical-align: 2px; }
+
+/* A long list of kernels scrolls by itself, so their parameters stay in view. */
+.m-work > * { flex-shrink: 0; }
+.m-work > .eu-dash-card { flex: 0 1 auto; min-height: 150px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--eu-border) transparent; }
+.m-work .eu-table thead { position: sticky; top: 0; z-index: 1; }
+.m-work .eu-table tr[data-row] { scroll-margin-top: 40px; }
+
+/* Small displays: the same page, drawn smaller. The compositor never goes below 1. */
+@media (orientation: landscape) and (max-width: 1151px), (orientation: landscape) and (max-height: 767px) { .m-page { zoom: 0.9; } }
+@media (orientation: landscape) and (max-width: 1023px), (orientation: landscape) and (max-height: 639px) { .m-page { zoom: 0.78; } }
+@media (orientation: landscape) and (max-width: 799px), (orientation: landscape) and (max-height: 599px) { .m-page { zoom: 0.64; } }
+/* Not wide enough for the usual spacing either. */
+@media (orientation: landscape) and (max-width: 1023px) {
+  .eva-root { --m-side: 28px; }
+  .m-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; }
+  .m-page .eu-table.eu-table.eu-table :is(th, td) { padding-inline: 8px; }
+  .eu-shell .m-page.m-page.m-page .eu-table .eu-badge { min-width: 0; width: 100%; padding-inline: 6px; letter-spacing: 0.02em; }
+  .m-clock { zoom: 0.75; }
+  .m-clock span { white-space: nowrap; }
+  .m-page .m-keys { column-gap: 12px; }
+}
+
+/* Upright displays: one column. The list comes first, so opening a system does not move it. */
+@media (orientation: portrait) {
+  .m-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: fit-content(48%) minmax(0, 1fr) auto; row-gap: 32px; }
+  .m-systems { grid-column: 1; grid-row: 1; }
+  .m-work { grid-row: 2; }
+  /* Recovery and the rest have no list above them. */
+  .m-work:not(:has(~ .m-systems)) { grid-row: 1 / span 2; }
+  .m-clock { grid-row: 3; }
+}
+@media (orientation: portrait) and (max-width: 899px) { .m-page { zoom: 0.78; } }
+@media (orientation: portrait) and (max-width: 559px) { .m-page { zoom: 0.64; } }

@@ -1,0 +1,45 @@
+/* Arles, 1888: lamplight on ultramarine. Panels are the window you look out of. */
+.eu-shell.t-arles {
+  --eu-bg: #10224f; --eu-surface: #0b1839; --eu-surface-2: #14285a;
+  --eu-ink: #fdf6dc; --eu-muted: #b9c6e6; --eu-accent: #f9c62f; --eu-accent-ink: #0b1839;
+  --eu-border: #4668b4; --eu-border-soft: #22397a;
+  --eu-mint: #a4d98b; --eu-alert: #ff7b57; --eu-alert-lift: #0b1839; --eu-blue: #8fc4ff;
+  font-variant-numeric: lining-nums;
+  --eva-telop: "Alegreya Sans"; --eva-display: "Amarante"; --eva-mono: "Alegreya Sans";
+}
+.t-arles :is(.eu-dash-card, .eu-dialog.eu-dialog.eu-dialog, .eu-alert, .eu-textarea) { border-width: 2px; background: #0b1839; box-shadow: 0 0 0 5px rgb(11 24 57 / 0.55); }
+.t-arles .m-systems { padding: 6px; }
+.t-arles .m-page .eu-textarea { font-family: "Share Tech Mono"; }
+.t-arles .eu-dash-card-head { padding: 14px 18px 10px; border: 0; background: none; }
+.t-arles .m-page .eu-dash-card-title { font: 400 25px/1 "Amarante"; letter-spacing: 0.05em; }
+.t-arles .m-page .eu-table { font-size: 18px; }
+.t-arles .m-page .eu-table td { font-weight: 500; }
+.t-arles .eu-table th { border-bottom-width: 2px; background: #0b1839; color: var(--eu-muted); }
+.t-arles .m-page .eu-table small { font-size: 15px; }
+.t-arles .eu-table :is(th, td):first-child { padding-left: 18px; }
+.t-arles .m-page .eu-badge { border-width: 0 0 3px; background: none; padding: 4px 2px; font-size: 16px; }
+.t-arles .eu-badge[data-variant="blue"] { color: var(--eu-blue); }
+.t-arles .eu-badge[data-variant="emergency"] { box-shadow: none; }
+.t-arles.eu-shell .m-btn.m-btn.m-btn { border: 2px solid var(--eu-accent); background: #0b1839; font: 700 19px/1 "Alegreya Sans"; letter-spacing: 0.06em; }
+.t-arles.eu-shell .m-btn.m-btn.m-btn:not(:disabled):is(:hover, :focus-visible) { background: var(--eu-accent); color: #0b1839; }
+.t-arles .m-pane { background: #0b1839; font-weight: 700; }
+.t-arles .m-page .m-plate { font-size: 17px; }
+.t-arles.eu-shell .m-state.m-state { grid-template-columns: 8px 1fr; }
+.t-arles .eu-alert-hazard { background: var(--eu-alert); }
+.t-arles .eu-dialog-backdrop { background: rgb(8 16 40 / 0.72); }
+.t-arles .eu-dialog-title { font: 400 28px/1.1 "Amarante"; }
+.t-arles .eu-dialog .eu-input { background: #14285a; }
+.t-arles :is(.m-top, .m-lock) h1 { font-size: 62px; line-height: 1; }
+.t-arles :is(.m-top h1, .m-lock h1, .m-clock, .m-title, .m-page .m-secure, .m-keys) { -webkit-text-stroke: 7px #0b1839; paint-order: stroke fill; }
+.t-arles .m-pane { -webkit-text-stroke: 0; }
+.t-arles .m-clock b { font-size: 108px; line-height: 0.85; }
+.t-arles .m-clock i { width: 0.62em; }
+.t-arles .m-clock b small { font-size: 42px; color: #fdf6dc; }
+.t-arles .m-clock span { font-size: 23px; }
+.t-arles .m-clock span small { font-size: 17px; color: #dbe4fa; }
+.t-arles .m-title { font: 400 40px/1.1 "Amarante"; }
+.t-arles .m-page .m-secure { font-size: 27px; }
+.t-arles .m-keys { font-size: 18px; color: #fdf6dc; }
+.t-arles .m-boot svg { display: none; }
+.t-arles .m-boot { flex: none; align-self: center; margin: auto; padding: 34px 54px; border: 2px solid var(--eu-border); background: #0b1839; box-shadow: 0 0 0 5px rgb(11 24 57 / 0.55); }
+.t-arles .m-boot h2 { font: 400 46px/1.1 "Amarante"; color: var(--eu-accent); }

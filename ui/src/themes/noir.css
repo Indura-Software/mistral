@@ -1,0 +1,62 @@
+/* Noir: a crime comic in black ink. Bone white for what is said, solid white for
+   what is chosen, and red only for trouble. Nothing glows. */
+.eu-shell.t-noir {
+  --eu-bg: #0b0b0b; --eu-surface: #000; --eu-surface-2: #1d1d1c;
+  --eu-ink: #efece4; --eu-muted: #a5a298; --eu-accent: #efece4; --eu-accent-ink: #000;
+  --eu-border: #efece4; --eu-border-soft: #3a3936;
+  --eu-mint: #efece4; --eu-alert: #ff3b4e; --eu-alert-lift: #000; --eu-blue: #a5a298;
+  --eva-telop: "Courier Prime"; --eva-display: "Anton"; --eva-mono: "Courier Prime";
+  --n-red: #c8102e;
+}
+.t-noir :is(.eu-dash-card, .eu-alert, .m-page .eu-textarea, .eu-dialog.eu-dialog.eu-dialog) { border: 3px solid #efece4; background: #000; box-shadow: none; }
+.t-noir .eu-dash-card-head { padding: 14px 16px 8px; border: 0; background: #000; }
+.t-noir .m-page .eu-dash-card-title { font: 400 27px/1 "Anton"; letter-spacing: 0.03em; }
+.t-noir .eu-table th { background: #000; border-bottom: 3px solid #efece4; color: var(--eu-muted); font-weight: 400; }
+.t-noir .m-page .eu-table { font-size: 17px; }
+.t-noir .eu-table :is(th, td):first-child { padding-left: 16px; }
+.t-noir .eu-table tr[aria-current="true"] > td:first-child { background: linear-gradient(#efece4, #efece4) left / 6px 100% no-repeat; }
+.t-noir .m-page .m-gen { font-size: 30px; }
+/* Chosen: the ink and the paper trade places. */
+.t-noir .eu-table tr:focus-visible { background: #efece4; color: #000; }
+.t-noir .m-page .eu-table tr:focus-visible :is(.m-gen, small) { color: #000; }
+.t-noir .m-page .eu-table tr:focus-visible .eu-badge { border-color: #000; background: #000; color: #efece4; }
+
+.t-noir .m-page .eu-badge { border: 2px solid #efece4; background: #000; color: #efece4; font: 700 15px/1 "Courier Prime"; letter-spacing: 0; min-width: 7em; }
+.t-noir .m-page .eu-badge[data-variant="mint"] { background: #efece4; color: #000; }
+.t-noir .m-page .eu-badge[data-variant="blue"] { border-color: #6b6961; color: #a5a298; }
+.t-noir .m-page .eu-table .eu-badge[data-variant="emergency"] { border-color: var(--n-red); background: var(--n-red); color: #fff; box-shadow: none; }
+
+.t-noir.eu-shell .m-btn.m-btn.m-btn { min-height: 50px; border: 3px solid #efece4; background: #000; font: 400 22px/1 "Anton"; letter-spacing: 0.04em; }
+.t-noir.eu-shell .m-btn.m-btn.m-btn:not(:disabled):is(:hover, :focus-visible) { background: #efece4; color: #000; filter: none; }
+.t-noir.eu-shell .m-btn.m-btn.m-btn:is(:enabled:hover, :focus-visible) { box-shadow: 6px 6px 0 var(--n-red) !important; }
+.t-noir.eu-shell.eu-shell :is(.eu-input, .eu-textarea, input, textarea):is(:focus, :focus-visible) { box-shadow: 6px 6px 0 var(--n-red) !important; filter: none; }
+.t-noir .m-pane { border: 2px solid #efece4; font-weight: 700; }
+.t-noir .m-key:enabled:hover .m-pane { box-shadow: 3px 3px 0 var(--n-red); }
+.t-noir .m-page .m-plate { border-color: currentColor; letter-spacing: 0; }
+.t-noir .m-page .m-plate:enabled:is(:hover, :focus-visible) { background: #efece4; color: #000; box-shadow: 4px 4px 0 var(--n-red) !important; }
+.t-noir .m-page .eu-textarea { margin-right: 6px; width: calc(100% - 6px); font-size: 16px; }
+.t-noir .m-page .eu-field-label { align-self: flex-start; padding: 5px 10px 3px; background: #efece4; color: #000; font-weight: 700; margin-bottom: -6px; }
+.t-noir .eu-dialog-backdrop { background: rgb(0 0 0 / 0.72); }
+.t-noir .eu-dialog-title { font: 400 32px/1 "Anton"; letter-spacing: 0.03em; }
+.t-noir .eu-dialog .eu-input { border: 2px solid #efece4; background: #000; }
+.t-noir.eu-shell .m-state.m-state { grid-template-columns: 12px 1fr; }
+.t-noir.eu-shell .m-state.m-state[data-variant="emergency"] { --m-tone: var(--n-red); }
+.t-noir .eu-alert-hazard { background: var(--n-red); }
+.t-noir .m-page .eu-alert-desc { font-weight: 700; }
+.t-noir :is(.m-note, .m-text, .m-wait) { align-self: flex-start; padding: 8px 14px 6px; border: 0; background: #efece4; color: #000; font-weight: 700; }
+
+.t-noir :is(.m-top, .m-lock) h1 { font-size: 66px; line-height: 1.05; letter-spacing: 0.01em; }
+.t-noir :is(.m-top h1, .m-lock h1, .m-clock, .m-title, .m-page .m-secure) { -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+.t-noir .m-clock b { font-size: 112px; line-height: 0.95; }
+.t-noir .m-clock i { width: 0.5em; }
+.t-noir .m-clock b small { font-size: 40px; color: var(--eu-alert); }
+.t-noir .m-title { font: 400 46px/1.1 "Anton"; }
+.t-noir .m-page .m-secure { font-size: 27px; }
+.t-noir .m-keys { margin: 0 calc(-1 * var(--m-side)) -20px; padding: 14px var(--m-side); background: #000; color: #efece4; }
+.t-noir .m-boot svg { display: none; }
+
+.t-noir .m-boot { flex: none; align-self: center; margin: auto; padding: 30px 60px 28px; background: #efece4; }
+.t-noir .m-boot h2 { font: 400 62px/1.1 "Anton"; color: #000; }
+.t-noir .m-boot .m-dim { color: #000; }
+/* The colours of the smoke. */
+.t-noir .m-lock > canvas { --eu-accent: #8d8b84; --eu-muted: #55534e; }

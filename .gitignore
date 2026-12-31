@@ -1,0 +1,6 @@
+.build/
+node_modules/
+dist/
+target/
+result*
+STATUS.md
