@@ -43,7 +43,7 @@ You need NixOS 26.11, a 64-bit PC with UEFI, and 1.5 GB free on the EFI partitio
 
 ```nix
 {
-  inputs.mistral.url = "github:OWNER/mistral";
+  inputs.mistral.url = "github:Indura-Software/mistral";
   # in your system's modules:
   #   mistral.nixosModules.default
   boot.loader.mistral = {

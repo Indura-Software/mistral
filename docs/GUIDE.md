@@ -18,7 +18,7 @@ takes about 450 MB, and an update needs room for the new one beside the old one.
    encrypted disk.
 
    ```sh
-   nix shell github:OWNER/mistral
+   nix shell github:Indura-Software/mistral
    sudo mistral-sign keygen /var/lib/mistral/signing.key   # prints its fingerprint
    ```
 
@@ -29,7 +29,7 @@ takes about 450 MB, and an update needs room for the new one beside the old one.
 
    ```nix
    {
-     inputs.mistral.url = "github:OWNER/mistral";
+     inputs.mistral.url = "github:Indura-Software/mistral";
      # in your system's modules:
      #   mistral.nixosModules.default
      boot.loader.mistral = {
